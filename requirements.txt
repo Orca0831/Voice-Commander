@@ -1,0 +1,6 @@
+faster-whisper
+sounddevice
+numpy
+audioop-lts
+pystray
+pillow

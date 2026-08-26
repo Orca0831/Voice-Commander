@@ -1,0 +1,22 @@
+{
+  "wake_words": ["오르카"],
+  "programs": {
+    "크롬": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "메모장": "notepad.exe",
+    "계산기": "calc.exe"
+  },
+  "websites": {
+    "유튜브": "https://youtube.com",
+    "구글": "https://google.com"
+  },
+  "aliases": {
+    "디스코드": "Discord",
+    "스팀": "Steam",
+    "블아": "Blue Archive",
+    "블루아카이브": "Blue Archive",
+    "이리": "Eternal Return",
+    "이터널리턴": "Eternal Return",
+    "다키스트던전": "Darkest Dungeon",
+    "다크던전": "Darkest Dungeon"
+  }
+}
