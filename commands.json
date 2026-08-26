@@ -7,7 +7,8 @@
   },
   "websites": {
     "유튜브": "https://youtube.com",
-    "구글": "https://google.com"
+    "구글": "https://google.com",
+    "깃허브": "https://github.com/"
   },
   "aliases": {
     "디스코드": "Discord",
