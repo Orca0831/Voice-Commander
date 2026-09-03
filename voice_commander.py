@@ -14,7 +14,6 @@ from collections import deque
 from ctypes import wintypes
 from pathlib import Path
 
-# pythonw.exe(콘솔 없는 실행)에서는 stdout/stderr가 None이라 print()가 죽는다.
 if sys.stdout is None:
     sys.stdout = open(os.devnull, "w")
 if sys.stderr is None:
@@ -80,7 +79,7 @@ def is_fullscreen_foreground():
         class_name = ctypes.create_unicode_buffer(256)
         user32.GetClassNameW(hwnd, class_name, 256)
         if class_name.value in ("Progman", "WorkerW", ""):
-            return False  # 바탕화면
+            return False 
 
         rect = wintypes.RECT()
         if not user32.GetWindowRect(hwnd, ctypes.byref(rect)):
@@ -314,16 +313,16 @@ class VoiceCommander:
 
         print("설치된 프로그램/Steam 게임 목록 스캔 중...")
         self.app_index = build_app_index()
-        print(f"색인된 항목 수: {len(self.app_index)}, 별칭: {list(self.aliases.keys())}")
+        print(f"색인된 항목 수: {len(self.app_index)}")
 
         device_info = sd.query_devices(None, "input")
         device_rate = int(device_info["default_samplerate"])
         chunk_frames = int(device_rate * CHUNK_MS / 1000)
+        print(f"현재 마이크: {device_info['name']} ({device_rate}Hz)")
 
         all_keywords = list(self.commands.get("programs", {}).keys()) + list(self.commands.get("websites", {}).keys())
         vocab_prompt = ", ".join(self.wake_words + all_keywords + list(self.aliases.keys()))
         print(f"호출어: {self.wake_words}")
-        print(f"등록된 명령어: {all_keywords}")
 
         model = None
         threshold = None
